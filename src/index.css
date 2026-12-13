@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6f0;
+  --color-cream-2: #f3ece2;
+  --color-paper: #fffdf9;
+  --color-green: #2f4a3a;
+  --color-green-2: #3f6650;
+  --color-green-deep: #22372b;
+  --color-sage: #e4ede6;
+  --color-blush: #f3d9d3;
+  --color-blush-2: #f9ebe7;
+  --color-peach: #f6b89a;
+  --color-coral: #e07c66;
+  --color-coral-deep: #b85a43;
+  --color-ink: #1f2a24;
+  --color-muted: #5f6b65;
+  --color-line: #e8ddd2;
+  --color-wa: #1f9d55;
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-optical-sizing: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-green;
+    font-variation-settings: "SOFT" 50;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-blush); color: var(--color-green-deep); }
+  :focus-visible { outline: 2px solid var(--color-coral); outline-offset: 3px; border-radius: 6px; }
+  input[type="date"] { min-height: 3rem; }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-200 ease-out-soft select-none;
+  &:active { transform: scale(0.97); }
+}
+@utility btn-primary {
+  @apply bg-green text-cream shadow-[0_6px_20px_-8px_rgb(47_74_58/0.6)] hover:bg-green-deep hover:shadow-[0_10px_26px_-8px_rgb(47_74_58/0.7)];
+}
+@utility btn-ghost {
+  @apply border-[1.5px] border-green text-green hover:bg-green hover:text-cream;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.16em] text-coral-deep;
+}
+
+@utility field {
+  @apply w-full rounded-2xl border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/60 transition outline-none hover:border-green/40 focus:border-green focus:ring-4 focus:ring-green/10;
+}
+
+/* grain overlay for the editorial paper feel */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
