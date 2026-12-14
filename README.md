@@ -1,7 +1,7 @@
 # Sky Flowers
 
-A website concept for Sky Flowers, a florist that takes orders over WhatsApp.
-The main feature is a bouquet builder: customers pick a size, colours and flowers, add delivery details, and the order opens in WhatsApp already written out.
+A website concept for Sky Flowers, a florist that takes orders by text message (WhatsApp works too).
+The main feature is a bouquet builder: customers pick a size, colours and flowers, add delivery details, and the order opens in their texting app already written out, with WhatsApp as a backup.
 
 Built with Vite, React (served by Preact's compat layer to keep the JavaScript small), Tailwind CSS v4 and Framer Motion.
 
@@ -18,7 +18,7 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 
 ## Editing content
 
-All the editable content lives in **`src/data/site.js`**: the WhatsApp number, sizes, colour moods, flower types, delivery slots, discount and page copy.
+All the editable content lives in **`src/data/site.js`**: the shop's number, sizes, colour moods, flower types, delivery slots, discount and page copy.
 
 ### Adding real photos
 
@@ -32,14 +32,14 @@ The site is built for `/sky-flowers/` (GitHub Pages). For Vercel or a custom dom
 
 Nothing below has been made up. These are the placeholders still waiting on the shop:
 
-- [x] **WhatsApp number**: set to +1 (425) 443-7105 in `WHATSAPP_NUMBER` (`src/data/site.js`).
-- [ ] **Prices**: none are shown. The builder says "Price: confirmed on WhatsApp".
+- [x] **Shop number**: +1 (425) 443-7105 in `SHOP_NUMBER` (`src/data/site.js`). Orders go by text, WhatsApp is the backup.
+- [ ] **Prices**: none are shown. The builder says "Price: confirmed by message".
 - [ ] **Delivery time slots**: Morning / Afternoon / Evening are placeholders with no hours (`timeWindows`).
 - [ ] **Delivery area and address**: not shown anywhere yet.
 - [ ] **Real bouquet photos** for `public/photos/`. The gallery shows six "Photo coming soon" slots for now.
 - [ ] **Reviews and testimonials**: none yet. Add only real ones.
 - [ ] **Social links** (Instagram etc.), if they want them in the footer.
-- [ ] **First-order discount wording**: the 10% comes from the shop. Check they're happy with how it's added to the WhatsApp message.
+- [ ] **First-order discount wording**: the 10% comes from the shop. Check they're happy with how it's added to the order message.
 - [ ] **Colour swatches** in the custom mood: check they can actually source those colours.
 
 ## What's where
@@ -49,7 +49,7 @@ src/data/site.js              editable content
 src/components/Bouquet.jsx    the animated SVG bouquet (size, mood and flower type)
 src/components/Builder.jsx    the step-by-step builder
 src/components/builder/       builder preview and steps
-src/lib/whatsapp.js           builds the order message and wa.me link
+src/lib/whatsapp.js           builds the order message, sms: and wa.me links
 src/components/Petals.jsx     falling petals in the hero (off for reduced motion)
 src/components/Gallery.jsx    gallery and lightbox (swipe, arrow keys, Esc)
 concept/                      the original static concept

@@ -1,9 +1,9 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { useId, useState } from 'react'
 import Bouquet from '../Bouquet'
-import { Check, FlowerGlyph, WhatsAppIcon } from '../Icons'
-import { cardMessageMax, customSwatches, flowers, moods, shop, sizes, timeWindows } from '../../data/site'
-import { formatDate, moodText, orderMessage, waLink } from '../../lib/whatsapp'
+import { Check, FlowerGlyph, MessageIcon } from '../Icons'
+import { cardMessageMax, customSwatches, flowers, moods, shop, SHOP_NUMBER_DISPLAY, sizes, timeWindows } from '../../data/site'
+import { formatDate, moodText, orderMessage, smsLink, waLink } from '../../lib/whatsapp'
 
 const today = () => {
   const d = new Date()
@@ -112,7 +112,7 @@ export function SizeStep({ order, set }) {
           </Choice>
         ))}
       </div>
-      <p className="mt-4 text-sm text-muted">Same care in every size. Sky Flowers confirms the price with you on WhatsApp.</p>
+      <p className="mt-4 text-sm text-muted">Same care in every size. Sky Flowers confirms the price with you by message.</p>
     </fieldset>
   )
 }
@@ -340,7 +340,7 @@ function Group({ title, onEdit, children }) {
 export function ReviewStep({ order, set, goTo }) {
   const [sent, setSent] = useState(false)
   const [copied, setCopied] = useState(false)
-  const message = orderMessage(order)
+  const message = orderMessage(order, { plain: true })
   const slot = timeWindows.find((t) => t.id === order.time)?.label
 
   const copyText = async () => {
@@ -380,7 +380,7 @@ export function ReviewStep({ order, set, goTo }) {
       <div className="mt-2 rounded-2xl bg-cream-2 p-4 sm:p-5">
         <div className="flex items-center justify-between text-[15px]">
           <span className="text-muted">Price</span>
-          <span className="text-right font-medium text-ink">Confirmed on WhatsApp</span>
+          <span className="text-right font-medium text-ink">Confirmed by message</span>
         </div>
         <label className="mt-3 flex cursor-pointer items-center justify-between gap-3 border-t border-line pt-3">
           <span className="flex items-center gap-3">
@@ -401,24 +401,34 @@ export function ReviewStep({ order, set, goTo }) {
       </div>
 
       <a
-        href={waLink(message)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={smsLink(message)}
         onClick={() => setSent(true)}
-        className="btn mt-5 w-full bg-wa text-white shadow-[0_10px_24px_-10px_rgb(31_157_85/0.7)] hover:bg-[#178347]"
+        className="btn mt-5 w-full bg-green text-cream shadow-[0_10px_24px_-10px_rgb(47_74_58/0.7)] hover:bg-green-deep"
       >
-        <WhatsAppIcon /> Send order on WhatsApp
+        <MessageIcon /> Send order by text
       </a>
-      <p className="mt-2 text-center text-xs text-muted">Nothing is charged here. Sky Flowers confirms the price, availability and payment in the chat.</p>
+      <p className="mt-2 text-center text-sm text-muted">
+        Prefer WhatsApp?{' '}
+        <a
+          href={waLink(orderMessage(order))}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setSent(true)}
+          className="font-medium text-green underline underline-offset-2 hover:no-underline"
+        >
+          Send it there instead
+        </a>
+      </p>
+      <p className="mt-2 text-center text-xs text-muted">Nothing is charged here. Sky Flowers confirms the price, availability and payment when they reply.</p>
 
       <AnimatePresence>
         {sent && (
           <m.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl bg-sage px-4 py-3 text-sm text-green">
-            WhatsApp should open with your order filled in. Didn’t open?{' '}
+            Your messages should open with the order filled in. Didn’t open?{' '}
             <button type="button" onClick={copyText} className="font-semibold underline underline-offset-2 hover:no-underline">
               {copied ? 'Copied!' : 'Copy the message'}
             </button>{' '}
-            and paste it in.
+            and text it to <a href={smsLink()} className="font-semibold whitespace-nowrap">{SHOP_NUMBER_DISPLAY}</a>.
           </m.p>
         )}
       </AnimatePresence>

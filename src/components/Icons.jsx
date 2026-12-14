@@ -8,6 +8,13 @@ export const WhatsAppIcon = (p) => (
   </svg>
 )
 
+export const MessageIcon = (p) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" {...p}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 3 13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+    <path d="M8 8.5h8M8 11.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+)
+
 export const Check = (p) => (
   <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" {...p}>
     <path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

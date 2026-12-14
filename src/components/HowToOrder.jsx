@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
-import { WhatsAppIcon } from './Icons'
-import { copy, shop } from '../data/site'
-import { waLink } from '../lib/whatsapp'
+import { MessageIcon } from './Icons'
+import { copy, shop, SHOP_NUMBER_DISPLAY } from '../data/site'
+import { smsLink, waLink } from '../lib/whatsapp'
 
 export default function HowToOrder() {
   return (
@@ -27,10 +27,17 @@ export default function HowToOrder() {
               <a href="#build" className="btn bg-cream text-green hover:bg-white">
                 Build a bouquet
               </a>
-              <a href={waLink(`Hi ${shop.name}! I'd like to order a bouquet.`)} target="_blank" rel="noopener noreferrer" className="btn border-[1.5px] border-cream/40 text-cream hover:border-cream hover:bg-white/10">
-                <WhatsAppIcon /> Just message us
+              <a href={smsLink(`Hi ${shop.name}! I'd like to order a bouquet.`)} className="btn border-[1.5px] border-cream/40 text-cream hover:border-cream hover:bg-white/10">
+                <MessageIcon /> Just text us
               </a>
             </div>
+            <p className="mt-4 text-sm text-[#cfe0d5]">
+              Text <a href={smsLink()} className="font-medium text-cream whitespace-nowrap">{SHOP_NUMBER_DISPLAY}</a>, or{' '}
+              <a href={waLink(`Hi ${shop.name}! I'd like to order a bouquet.`)} target="_blank" rel="noopener noreferrer" className="font-medium text-cream underline underline-offset-2 hover:no-underline">
+                message us on WhatsApp
+              </a>
+              .
+            </p>
           </div>
         </Reveal>
 

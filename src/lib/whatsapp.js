@@ -1,8 +1,15 @@
-import { WHATSAPP_NUMBER, shop, sizes, moods, flowers, timeWindows, customSwatches } from '../data/site'
+import { SHOP_NUMBER, shop, sizes, moods, flowers, timeWindows, customSwatches } from '../data/site'
 
 export const waLink = (text = '') => {
-  const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/'
+  const base = `https://wa.me/${SHOP_NUMBER}`
   return text ? `${base}?text=${encodeURIComponent(text)}` : base
+}
+
+// Opens the phone's own texting app (iMessage, Google Messages, ...).
+// `?&body=` is the form both iPhone and Android accept.
+export const smsLink = (text = '') => {
+  const base = `sms:+${SHOP_NUMBER}`
+  return text ? `${base}?&body=${encodeURIComponent(text)}` : base
 }
 
 export const formatDate = (iso) =>
@@ -24,7 +31,8 @@ export const moodText = (order) => {
   return parts.join(' ')
 }
 
-export function orderMessage(order) {
+// `plain` drops WhatsApp's *bold* markers, which show up as stray asterisks in a normal text.
+export function orderMessage(order, { plain = false } = {}) {
   const size = sizes.find((s) => s.id === order.size).label
   const flower = flowers.find((f) => f.id === order.flowers).label
   const slot = timeWindows.find((t) => t.id === order.time)?.label ?? ''
@@ -47,5 +55,6 @@ export function orderMessage(order) {
   if (order.card.trim()) lines.push('', '*Card message*', `"${order.card.trim()}"`)
   if (order.firstOrder) lines.push('', `This is my first order, so I'd like the ${shop.firstOrderDiscount}% first-order discount please 🙏`)
   lines.push('', 'Could you confirm the price and availability? Thank you!')
-  return lines.join('\n')
+  const text = lines.join('\n')
+  return plain ? text.replace(/\*/g, '') : text
 }

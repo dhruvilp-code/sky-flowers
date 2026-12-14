@@ -1,10 +1,11 @@
 // Everything a non-developer should need to edit lives in this file.
 // Anything marked TODO is a placeholder: confirm it with Sky Flowers before going live.
 
-// The shop's WhatsApp number in international format, digits only (no +, spaces or dashes).
-// If it's ever emptied, the order button still opens WhatsApp with the message ready,
-// and the customer picks who to send it to.
-export const WHATSAPP_NUMBER = '14254437105' // +1 (425) 443-7105
+// The shop's number in international format, digits only (no +, spaces or dashes).
+// Orders go to it as a text message first, with WhatsApp offered as a backup.
+export const SHOP_NUMBER = '14254437105'
+// How the number is written on the page.
+export const SHOP_NUMBER_DISPLAY = '+1 (425) 443-7105'
 
 export const shop = {
   name: 'Sky Flowers',
@@ -16,7 +17,7 @@ export const shop = {
 export const copy = {
   promo: 'First order? Take 10% off. We’ll add it when you order through the builder.',
   hero: {
-    eyebrow: 'Hand-wrapped bouquets, ordered on WhatsApp',
+    eyebrow: 'Hand-wrapped bouquets, ordered by text',
     titleStart: 'Bouquets made',
     titleAccent: 'for them,',
     titleEnd: 'not off a shelf.',
@@ -27,7 +28,7 @@ export const copy = {
   builder: {
     eyebrow: 'Bouquet builder',
     title: 'Make it theirs',
-    body: 'Six quick steps. Your order lands in WhatsApp, ready to send.',
+    body: 'Six quick steps. Your order lands in your messages, ready to send.',
   },
   gallery: {
     eyebrow: 'Recent work',
@@ -57,7 +58,7 @@ export const copy = {
 }
 
 // Sizes from the shop. `stems` only controls the drawing, not a real stem count.
-// No prices yet (TODO: ask the shop); the summary says the price is confirmed on WhatsApp.
+// No prices yet (TODO: ask the shop); the summary says the price is confirmed by message.
 export const sizes = [
   { id: 'small', label: 'Small', blurb: 'A sweet hello', stems: 5, scale: 0.9 },
   { id: 'standard', label: 'Standard', blurb: 'Birthdays, thank-yous', stems: 7, scale: 0.94 },
