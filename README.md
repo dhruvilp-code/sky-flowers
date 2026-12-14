@@ -33,7 +33,7 @@ The site is built for `/sky-flowers/` (GitHub Pages). For Vercel or a custom dom
 Nothing below has been made up. These are the placeholders still waiting on the shop:
 
 - [x] **Shop number**: +1 (425) 443-7105 in `SHOP_NUMBER` (`src/data/site.js`). Orders go by text, WhatsApp is the backup.
-- [ ] **Prices**: none are shown. The builder says "Price: confirmed by message".
+- [x] **Prices**: Small $65, Medium $85, Large $150 (`sizes` in `src/data/site.js`). The first-order 10% comes off in the builder's summary and the order message.
 - [ ] **Delivery time slots**: Morning / Afternoon / Evening are placeholders with no hours (`timeWindows`).
 - [ ] **Delivery area and address**: not shown anywhere yet.
 - [ ] **Real bouquet photos** for `public/photos/`. The gallery shows six "Photo coming soon" slots for now.

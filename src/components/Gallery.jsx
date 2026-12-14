@@ -8,9 +8,9 @@ import { copy, photoCaptions, placeholderSlots } from '../data/site'
 
 const PLACEHOLDER_LOOKS = [
   { mood: 'pastel', flowers: 'tulips', size: 'medium', bg: 'from-blush-2 to-blush' },
-  { mood: 'warm', flowers: 'roses', size: 'standard', bg: 'from-[#fbeadb] to-[#f5d3bd]' },
-  { mood: 'red', flowers: 'roses', size: 'xl', bg: 'from-[#f6ece6] to-[#ecd6cf]' },
-  { mood: 'pastel', flowers: 'mixed', size: 'xl', bg: 'from-sage to-[#d5e3d8]' },
+  { mood: 'warm', flowers: 'roses', size: 'small', bg: 'from-[#fbeadb] to-[#f5d3bd]' },
+  { mood: 'red', flowers: 'roses', size: 'large', bg: 'from-[#f6ece6] to-[#ecd6cf]' },
+  { mood: 'pastel', flowers: 'mixed', size: 'large', bg: 'from-sage to-[#d5e3d8]' },
   { mood: 'warm', flowers: 'tulips', size: 'small', bg: 'from-cream-2 to-[#eadfcf]' },
   { mood: 'red', flowers: 'mixed', size: 'medium', bg: 'from-blush-2 to-[#f1d4cc]' },
 ]

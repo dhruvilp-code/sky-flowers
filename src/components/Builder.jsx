@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { copy } from '../data/site'
+import { copy, sizes } from '../data/site'
 import Reveal from './Reveal'
 import Preview from './builder/Preview'
 import { SizeStep, MoodStep, FlowerStep, DeliveryStep, ExtrasStep, ReviewStep, validateDelivery } from './builder/Steps'
@@ -9,7 +9,7 @@ import { Arrow } from './Icons'
 const STORAGE_KEY = 'sky-flowers-order-v1'
 
 const blank = {
-  size: 'standard',
+  size: 'medium',
   mood: 'pastel',
   customColors: [],
   colorNote: '',
@@ -39,6 +39,8 @@ function load() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     // Dates in the past are useless, so drop them on return visits.
     if (saved?.date && saved.date < new Date().toISOString().slice(0, 10)) saved.date = ''
+    // Sizes changed (Standard and Extra Large were dropped), so reset an old saved size.
+    if (saved && !sizes.some((s) => s.id === saved.size)) delete saved.size
     return { ...blank, ...saved }
   } catch {
     return blank

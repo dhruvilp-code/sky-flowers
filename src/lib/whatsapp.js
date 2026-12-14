@@ -1,4 +1,4 @@
-import { SHOP_NUMBER, shop, sizes, moods, flowers, timeWindows, customSwatches } from '../data/site'
+import { SHOP_NUMBER, discounted, formatPrice, shop, sizes, moods, flowers, timeWindows, customSwatches } from '../data/site'
 
 export const waLink = (text = '') => {
   const base = `https://wa.me/${SHOP_NUMBER}`
@@ -33,14 +33,14 @@ export const moodText = (order) => {
 
 // `plain` drops WhatsApp's *bold* markers, which show up as stray asterisks in a normal text.
 export function orderMessage(order, { plain = false } = {}) {
-  const size = sizes.find((s) => s.id === order.size).label
+  const { label: size, price } = sizes.find((s) => s.id === order.size)
   const flower = flowers.find((f) => f.id === order.flowers).label
   const slot = timeWindows.find((t) => t.id === order.time)?.label ?? ''
   const lines = [
     `Hi ${shop.name}! I'd like to order a bouquet 💐`,
     '',
     '*Bouquet*',
-    `• Size: ${size}`,
+    `• Size: ${size} (${formatPrice(price)})`,
     `• Colours: ${moodText(order)}`,
     `• Flowers: ${flower}`,
     '',
@@ -53,8 +53,12 @@ export function orderMessage(order, { plain = false } = {}) {
   ]
   if (order.surprise) lines.push("• It's a surprise: please don't tell them who it's from")
   if (order.card.trim()) lines.push('', '*Card message*', `"${order.card.trim()}"`)
-  if (order.firstOrder) lines.push('', `This is my first order, so I'd like the ${shop.firstOrderDiscount}% first-order discount please 🙏`)
-  lines.push('', 'Could you confirm the price and availability? Thank you!')
+  if (order.firstOrder)
+    lines.push(
+      '',
+      `This is my first order, so I'd like the ${shop.firstOrderDiscount}% first-order discount please 🙏 (${formatPrice(price)} → ${formatPrice(discounted(price, shop.firstOrderDiscount))})`,
+    )
+  lines.push('', 'Could you confirm availability? Thank you!')
   const text = lines.join('\n')
   return plain ? text.replace(/\*/g, '') : text
 }

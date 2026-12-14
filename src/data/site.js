@@ -57,14 +57,18 @@ export const copy = {
   ],
 }
 
-// Sizes from the shop. `stems` only controls the drawing, not a real stem count.
-// No prices yet (TODO: ask the shop); the summary says the price is confirmed by message.
+// Sizes and prices from the shop (US dollars). `stems` only controls the drawing, not a real stem count.
 export const sizes = [
-  { id: 'small', label: 'Small', blurb: 'A sweet hello', stems: 5, scale: 0.9 },
-  { id: 'standard', label: 'Standard', blurb: 'Birthdays, thank-yous', stems: 7, scale: 0.94 },
-  { id: 'medium', label: 'Medium', blurb: 'The full surprise', stems: 10, scale: 0.97 },
-  { id: 'xl', label: 'Extra Large', blurb: 'Go big', stems: 14, scale: 1 },
+  { id: 'small', label: 'Small', price: 65, blurb: 'A sweet hello', stems: 6, scale: 0.9 },
+  { id: 'medium', label: 'Medium', price: 85, blurb: 'Birthdays, thank-yous', stems: 9, scale: 0.95 },
+  { id: 'large', label: 'Large', price: 150, blurb: 'Go big', stems: 14, scale: 1 },
 ]
+
+// $65, $76.50: whole dollars stay whole, anything else shows cents.
+export const formatPrice = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`
+
+// Price after the first-order discount, rounded to the cent.
+export const discounted = (price, percent) => Math.round(price * (100 - percent)) / 100
 
 // Colour moods. `colors` are the flower colours; `paper` and `ribbon` dress the wrap.
 export const moods = [
@@ -137,7 +141,7 @@ export const timeWindows = [
 export const cardMessageMax = 200
 
 // Gallery: any images in /public/photos are shown automatically (filename order).
-// Add alt text / captions by filename here, e.g. '01.jpg': 'Pastel tulips, Standard size'.
+// Add alt text / captions by filename here, e.g. '01.jpg': 'Pastel tulips, Medium size'.
 export const photoCaptions = {
   '01.jpg': 'A huge round bouquet of red, blush and white roses in white wrap',
   '02.jpg': 'Pink and blue hydrangeas with cream roses, peach roses and delphinium',

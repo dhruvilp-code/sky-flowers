@@ -3,7 +3,7 @@ import Bouquet from './Bouquet'
 import Petals from './Petals'
 import { copy } from '../data/site'
 
-const facts = ['Tulips & roses in your colours', '4 sizes', '10% off your first order']
+const facts = ['Tulips & roses in your colours', '3 sizes, from $65', '10% off your first order']
 
 const up = (delay) => ({
   initial: { opacity: 0, y: 18 },
@@ -54,7 +54,7 @@ export default function Hero() {
         >
           <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-peach/30 blur-2xl" />
           <div aria-hidden="true" className="absolute -bottom-20 -left-10 size-64 rounded-full bg-sage/70 blur-2xl" />
-          <Bouquet bloom sway={!reduced} sizeId="xl" moodId="pastel" flowerId="mixed" className="absolute inset-x-0 bottom-0 h-[96%] w-full" title="A hand-wrapped bouquet of pastel roses and tulips" />
+          <Bouquet bloom sway={!reduced} sizeId="large" moodId="pastel" flowerId="mixed" className="absolute inset-x-0 bottom-0 h-[96%] w-full" title="A hand-wrapped bouquet of pastel roses and tulips" />
           <a
             href="#build"
             className="absolute left-3 top-3 rotate-[-4deg] rounded-xl bg-paper/90 px-3 py-1.5 sm:px-3.5 sm:py-2 text-left shadow-sm backdrop-blur transition duration-300 hover:rotate-0 hover:shadow-md sm:left-6 sm:top-6"

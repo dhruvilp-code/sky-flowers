@@ -2,7 +2,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { useId, useState } from 'react'
 import Bouquet from '../Bouquet'
 import { Check, FlowerGlyph, MessageIcon } from '../Icons'
-import { cardMessageMax, customSwatches, flowers, moods, shop, SHOP_NUMBER_DISPLAY, sizes, timeWindows } from '../../data/site'
+import { cardMessageMax, customSwatches, discounted, flowers, formatPrice, moods, shop, SHOP_NUMBER_DISPLAY, sizes, timeWindows } from '../../data/site'
 import { formatDate, moodText, orderMessage, smsLink, waLink } from '../../lib/whatsapp'
 
 const today = () => {
@@ -103,16 +103,17 @@ export function SizeStep({ order, set }) {
   return (
     <fieldset>
       <legend className="sr-only">Bouquet size</legend>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {sizes.map((s) => (
-          <Choice key={s.id} name="size" value={s.id} checked={order.size === s.id} onChange={() => set({ size: s.id })} className="flex-col items-center px-3 pb-4 pt-3 text-center">
-            <Bouquet sizeId={s.id} moodId={order.mood} customColors={order.customColors} flowerId={order.flowers} className="h-24 w-24 transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28" title={`${s.label} bouquet`} />
+          <Choice key={s.id} name="size" value={s.id} checked={order.size === s.id} onChange={() => set({ size: s.id })} className="flex-col items-center px-2 pb-4 pt-3 text-center sm:px-3">
+            <Bouquet sizeId={s.id} moodId={order.mood} customColors={order.customColors} flowerId={order.flowers} className="h-20 w-20 transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28" title={`${s.label} bouquet`} />
             <span className="mt-1 font-serif text-lg font-semibold text-green">{s.label}</span>
-            <span className="text-[13px] text-muted">{s.blurb}</span>
+            <span className="text-base font-semibold tabular-nums text-ink">{formatPrice(s.price)}</span>
+            <span className="mt-0.5 text-[13px] leading-snug text-muted">{s.blurb}</span>
           </Choice>
         ))}
       </div>
-      <p className="mt-4 text-sm text-muted">Same care in every size. Sky Flowers confirms the price with you by message.</p>
+      <p className="mt-4 text-sm text-muted">Same care in every size. First order? You get {shop.firstOrderDiscount}% off at the end.</p>
     </fieldset>
   )
 }
@@ -342,6 +343,7 @@ export function ReviewStep({ order, set, goTo }) {
   const [copied, setCopied] = useState(false)
   const message = orderMessage(order, { plain: true })
   const slot = timeWindows.find((t) => t.id === order.time)?.label
+  const price = sizes.find((s) => s.id === order.size).price
 
   const copyText = async () => {
     try {
@@ -380,7 +382,16 @@ export function ReviewStep({ order, set, goTo }) {
       <div className="mt-2 rounded-2xl bg-cream-2 p-4 sm:p-5">
         <div className="flex items-center justify-between text-[15px]">
           <span className="text-muted">Price</span>
-          <span className="text-right font-medium text-ink">Confirmed by message</span>
+          <span className="text-right font-medium tabular-nums text-ink">
+            {order.firstOrder ? (
+              <>
+                <s className="mr-2 font-normal text-muted">{formatPrice(price)}</s>
+                {formatPrice(discounted(price, shop.firstOrderDiscount))}
+              </>
+            ) : (
+              formatPrice(price)
+            )}
+          </span>
         </div>
         <label className="mt-3 flex cursor-pointer items-center justify-between gap-3 border-t border-line pt-3">
           <span className="flex items-center gap-3">
@@ -419,7 +430,7 @@ export function ReviewStep({ order, set, goTo }) {
           Send it there instead
         </a>
       </p>
-      <p className="mt-2 text-center text-xs text-muted">Nothing is charged here. Sky Flowers confirms the price, availability and payment when they reply.</p>
+      <p className="mt-2 text-center text-xs text-muted">Nothing is charged here. Sky Flowers confirms availability and payment when they reply.</p>
 
       <AnimatePresence>
         {sent && (
