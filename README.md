@@ -32,7 +32,7 @@ The site is built for `/sky-flowers/` (GitHub Pages). For Vercel or a custom dom
 
 Nothing below has been made up. These are the placeholders still waiting on the shop:
 
-- [ ] **WhatsApp number**: `WHATSAPP_NUMBER` in `src/data/site.js` is empty. Until it's filled in, the order button opens WhatsApp with the message ready and the customer chooses who to send it to.
+- [x] **WhatsApp number**: set to +1 (425) 443-7105 in `WHATSAPP_NUMBER` (`src/data/site.js`).
 - [ ] **Prices**: none are shown. The builder says "Price: confirmed on WhatsApp".
 - [ ] **Delivery time slots**: Morning / Afternoon / Evening are placeholders with no hours (`timeWindows`).
 - [ ] **Delivery area and address**: not shown anywhere yet.

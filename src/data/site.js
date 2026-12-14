@@ -1,10 +1,10 @@
 // Everything a non-developer should need to edit lives in this file.
 // Anything marked TODO is a placeholder: confirm it with Sky Flowers before going live.
 
-// TODO: the shop's WhatsApp number in international format, digits only (no +, spaces or dashes).
-// While it's empty, the order button still opens WhatsApp with the message ready,
+// The shop's WhatsApp number in international format, digits only (no +, spaces or dashes).
+// If it's ever emptied, the order button still opens WhatsApp with the message ready,
 // and the customer picks who to send it to.
-export const WHATSAPP_NUMBER = ''
+export const WHATSAPP_NUMBER = '14254437105' // +1 (425) 443-7105
 
 export const shop = {
   name: 'Sky Flowers',
