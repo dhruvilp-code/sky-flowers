@@ -137,7 +137,14 @@ export const cardMessageMax = 200
 
 // Gallery: any images in /public/photos are shown automatically (filename order).
 // Add alt text / captions by filename here, e.g. '01.jpg': 'Pastel tulips, Standard size'.
-export const photoCaptions = {}
+export const photoCaptions = {
+  '01.jpg': 'A huge round bouquet of red, blush and white roses in white wrap',
+  '02.jpg': 'Pink and blue hydrangeas with cream roses, peach roses and delphinium',
+  '03.jpg': 'Red and lavender roses, alternated, in white paper',
+  '04.jpg': 'Sunflowers, blue hydrangeas and cream roses with a pale blue ribbon',
+  '05.jpg': 'Peach garden roses wrapped in white',
+  '06.jpg': 'Pink roses and pink lilies with baby’s breath and eucalyptus',
+}
 
 // How many "photo coming soon" slots to show while /public/photos is empty.
 export const placeholderSlots = 6
